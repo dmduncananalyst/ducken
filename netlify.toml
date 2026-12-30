@@ -1,0 +1,5 @@
+# The repository already contains the finished static website.
+[build]
+  base = "."
+  command = ""
+  publish = "public"

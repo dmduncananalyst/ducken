@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<defs><linearGradient id="gold" x2="1" y2=".4"><stop offset="0.000" stop-color="#fffef3"/><stop offset="0.143" stop-color="#f8e6c4"/><stop offset="0.286" stop-color="#b2794b"/><stop offset="0.429" stop-color="#fff9dc"/><stop offset="0.571" stop-color="#ffffee"/><stop offset="0.714" stop-color="#d39d69"/><stop offset="0.857" stop-color="#70422b"/><stop offset="1.000" stop-color="#ffe7af"/> </linearGradient>
+<linearGradient id="wine" x2=".32" y2="1"><stop offset="0.000" stop-color="#ffddb8"/><stop offset="0.167" stop-color="#ae5165"/><stop offset="0.333" stop-color="#74243f"/><stop offset="0.500" stop-color="#451228"/><stop offset="0.667" stop-color="#280d18"/><stop offset="0.833" stop-color="#812744"/><stop offset="1.000" stop-color="#431020"/> </linearGradient>
+<linearGradient id="metal" x2="1" y2="0"><stop offset="0.000" stop-color="#38251e"/><stop offset="0.167" stop-color="#c8905f"/><stop offset="0.333" stop-color="#fffdda"/><stop offset="0.500" stop-color="#ffffff"/><stop offset="0.667" stop-color="#9d6649"/><stop offset="0.833" stop-color="#38251e"/><stop offset="1.000" stop-color="#f8e6c4"/> </linearGradient>
+<linearGradient id="silk" x2=".65" y2="1"><stop offset="0.000" stop-color="#fffae0"/><stop offset="0.200" stop-color="#c58954"/><stop offset="0.400" stop-color="#f8e6c4"/><stop offset="0.600" stop-color="#fffef4"/><stop offset="0.800" stop-color="#d99b67"/><stop offset="1.000" stop-color="#613528"/> </linearGradient></defs>
+<g stroke-linejoin="round">
+<path d="M9 11Q23 0 29 7L42 28Q45 34 32 43Q39 60 57 68Q67 54 73 58L94 71Q100 78 90 91Q82 101 62 93Q19 77 5 34Q1 19 9 11Z" fill="url(#silk)" stroke="#fff0cc" stroke-width="3"/>
+<path d="M10 14Q11 46 39 70Q66 92 91 87Q84 99 65 92Q20 76 7 33Q4 21 10 14" fill="#48232a"/>
+<path d="M15 14L26 9L38 30L27 40Q35 62 59 73L70 61L91 74L86 84Q66 87 38 61Q18 41 15 14" fill="url(#wine)" stroke="url(#gold)" stroke-width="3"/>
+<path d="M10 17L32 8L41 27L23 38Z M62 76L74 58L93 70L83 90Z" fill="url(#metal)" stroke="url(#gold)" stroke-width="3"/>
+<path d="M18 38Q27 66 60 80M12 17L28 10M73 62L90 72" fill="none" stroke="#fff9de" stroke-width="3" stroke-linecap="round"/>
+</g>
+</svg>

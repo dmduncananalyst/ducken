@@ -1,0 +1,71 @@
+*.[pP][dD][fF]
+*Content-Tracker*.html
+.local/
+.tools/
+__pycache__/
+.env*
+*.txt
+!robots.txt
+*.zip
+*.pem
+*.key
+*.log
+node_modules/
+.local-test-output/
+/playwright-report/
+
+# Local browser testing, authentication snapshots, and disposable build output.
+/.local-test-output/
+/.test-build/
+/blob-report/
+/playwright/.auth/
+/.auth/
+**/chrome-profile*/
+**/chromium-profile*/
+**/puppeteer-profile*/
+*.pyc
+*.pyo
+/npm-debug.log*
+.env
+.env.*
+!.env.example
+!.env.template
+/credentials.json
+/service-account*.json
+
+# Browser databases, authentication snapshots, and disposable tool output.
+**/Network/Cookies*
+**/Login Data*
+**/Web Data*
+**/Local State
+**/DevToolsActivePort
+**/Local Storage/
+**/Session Storage/
+**/Sync Data/
+**/BrowserMetrics/
+**/ShaderCache/
+**/GrShaderCache/
+**/GraphiteDawnCache/
+**/storage-state*.json
+**/storageState*.json
+**/auth-state*.json
+**/cookies.json
+**/credentials.json
+**/service-account*.json
+**/tokens.json
+**/id_rsa
+**/id_ed25519
+**/private-key.pem
+**/private_key.pem
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+/.test-downloads/
+/node_modules/.cache/
+**/Cookies
+**/Cookies-journal
+**/cookies.db
+**/cookies.sqlite*
+**/ticketmaster-helper-profile/
+**/browser-profile*/
+**/puppeteer_dev_chrome_profile*/
