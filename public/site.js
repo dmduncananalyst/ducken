@@ -82,6 +82,23 @@ addEventListener('resize',()=>{if(!mobile.matches)closeMenus()})
 const video=document.querySelector('video')
 if(video){
  const b=document.querySelector('.hero-motion')
+ const phoneSource=video.querySelector('source[media]')
+ const phone=phoneSource && matchMedia(phoneSource.media)
+ if(phone){
+  const stripPoster=video.poster
+  function updatePoster(){
+   video.poster=phone.matches?new URL('hero-mobile-first.webp',stripPoster).href:stripPoster
+  }
+  updatePoster()
+  phone.addEventListener('change',()=>{
+   if(!video.isConnected)return
+   const paused=video.paused
+   updatePoster()
+   video.load()
+   if(paused)video.pause()
+   else video.play().catch(()=>{})
+  })
+ }
  b.hidden=false
  function sync(){b.textContent=video.paused?'Play homepage video':'Pause homepage video'}
  // Some embedded browsers cannot decode MP4 even when they report support.
@@ -89,22 +106,28 @@ if(video){
   if(!video.isConnected)return
   const image=new Image()
   image.alt=video.getAttribute('aria-label')
-  const loop=new URL('hero-loop.webp',video.poster).href
+  let playing=false
   function animate(on){
-   image.src=on?loop:video.poster
+   playing=on
+   const file=phone?.matches
+    ?(on?'hero-mobile-loop.webp':'hero-mobile-first.webp')
+    :(on?'hero-loop.webp':'hero-first-frame.png')
+   image.src=new URL(file,video.poster).href
    b.textContent=on?'Stop homepage animation':'Play homepage animation'
   }
   image.onerror=()=>{image.onerror=null;image.src=video.poster;b.hidden=true}
-  b.onclick=()=>animate(image.src!==loop)
+  b.onclick=()=>animate(!playing)
+  phone?.addEventListener('change',()=>animate(playing))
   animate(!matchMedia('(prefers-reduced-motion: reduce)').matches)
   video.replaceWith(image)
  }
  video.addEventListener('error',useImageLoop,{once:true})
+ video.querySelector('source:last-child')?.addEventListener('error',useImageLoop,{once:true})
  video.onplay=video.onpause=sync
  b.onclick=()=>video.paused?video.play():video.pause()
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){video.autoplay=false;video.pause()}
  sync()
- if(video.error)useImageLoop()
+ if(video.error||video.networkState===HTMLMediaElement.NETWORK_NO_SOURCE)useImageLoop()
 }
 
 
