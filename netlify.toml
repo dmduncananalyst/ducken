@@ -3,3 +3,63 @@
   base = "."
   command = ""
   publish = "public"
+
+[[redirects]]
+  from = "/pickup-delivery/"
+  to = "/your-cooking-day/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pickup-delivery/index.html"
+  to = "/your-cooking-day/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/order/blueberry-pancake-minis/"
+  to = "/meal-prep/protein-snacks/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/order/blueberry-pancake-minis/index.html"
+  to = "/meal-prep/protein-snacks/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/order/energy-bites/"
+  to = "/meal-prep/protein-snacks/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/order/energy-bites/index.html"
+  to = "/meal-prep/protein-snacks/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/order/deviled-eggs/"
+  to = "/meal-prep/protein-snacks/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/order/deviled-eggs/index.html"
+  to = "/meal-prep/protein-snacks/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/order/garlic-parmesan-rounds/"
+  to = "/meal-prep/protein-snacks/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/order/garlic-parmesan-rounds/index.html"
+  to = "/meal-prep/protein-snacks/"
+  status = 301
+  force = true

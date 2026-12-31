@@ -85,7 +85,7 @@ if(video){
  const phoneSource=video.querySelector('source[media]')
  const phone=phoneSource && matchMedia(phoneSource.media)
  if(phone){
-  const stripPoster=video.poster
+  const stripPoster=new URL('assets/hero-first-frame.png',document.baseURI).href
   function updatePoster(){
    video.poster=phone.matches?new URL('hero-mobile-first.webp',stripPoster).href:stripPoster
   }
@@ -172,33 +172,6 @@ if(journal){
 
 
 
-const dialog=document.querySelector('dialog')
-if(dialog){
- dialog.querySelector('button').onclick=()=>dialog.close()
- for(const button of document.querySelectorAll('[data-method]')){
-  button.onclick=()=>{
-   dialog.querySelector('h2').textContent=button.textContent
-   for(const link of dialog.querySelectorAll('a'))link.search='?method='+button.dataset.method
-   dialog.showModal()
-  }
- }
-}
-const checkout=document.querySelector('.checkout')
-if(checkout){
- const select=checkout.querySelector('select')
- const {cost,due,fee}=checkout.dataset
- const dollars=cents=>(cents/100).toLocaleString('en-US',{style:'currency',currency:'USD'})
- function calculate(){
-  const extra=select.value==='delivery'?Number(fee):0
-  checkout.querySelector('.method').textContent=extra?'Delivery':'Pickup'
-  checkout.querySelector('.charge').textContent=extra?dollars(extra):'Free'
-  checkout.querySelector('.total').textContent=dollars(Number(cost)+extra)
-  checkout.querySelector('.due').textContent=dollars(Number(due)+extra)
- }
- if(new URLSearchParams(location.search).get('method')==='delivery')select.value='delivery'
- select.onchange=calculate
- calculate()
-}
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 for(const rail of document.querySelectorAll('.rail')){
  function move(direction){
@@ -366,7 +339,7 @@ for(const form of document.querySelectorAll('.ducken-form')){
    if(!response.ok)throw Error()
    await response.json()
    form.reset()
-   status.textContent=form.querySelector('[type=checkbox]')?'Thank you for signing up for Morning Read.':'Thank you. We received your message.'
+   status.textContent=form.querySelector('[type=checkbox]')?'Thank you for signing up for our Morning Read.':'Thank you. We received your message.'
   }catch{
    status.textContent='We couldn’t confirm your submission. Please try again or call (747) 226-5218.'
   }finally{submit.disabled=false}
