@@ -1,0 +1,27 @@
+﻿name: Ducken local protection and site checks
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "public/**"
+      - ".githooks/**"
+      - ".gitignore"
+      - "tools/**"
+      - ".github/workflows/security-selftest.yml"
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          set-safe-directory: false
+          submodules: false
+          lfs: false
+      - name: Check private file exclusions
+        run: pwsh -NoLogo -NoProfile -NonInteractive -File ./.githooks/check-staged-files.ps1 -SelfTest
+      - name: Inspect the static site
+        run: python3 tools/security.py
